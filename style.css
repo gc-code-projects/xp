@@ -1,0 +1,210 @@
+body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    background-color: #f4f7f6;
+    color: #333;
+    background-image: url('https://images.unsplash.com/photo-1544367098-b805822e15b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 左右两列，各占一半宽度 */
+    min-height: 100vh; /* 容器最小高度占满整个视口 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Gentle shadow for the container */
+    background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent white to let background show */
+}
+
+.left-section {
+    display: grid;
+    grid-template-rows: 1fr 1fr; /* 左侧上下两行，各占一半高度 */
+    border-right: 1px solid #eee; /* 左侧和右侧之间的分隔线 */
+}
+
+.left-top,
+.left-bottom,
+.right-section {
+    padding: 30px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    /* Removed justify-content: center; */
+    align-items: flex-start;
+}
+
+/* Styles for the schedule table */
+.schedule-table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+}
+
+.schedule-table th,
+.schedule-table td {
+    border: 1px solid #eee;
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 0.95em;
+}
+
+.schedule-table th {
+    background-color: #f8f8f8;
+    font-weight: 600;
+    color: #444;
+}
+
+.schedule-table tbody tr:nth-child(even) {
+    background-color: #fdfdfd;
+}
+
+.schedule-table .available {
+    background-color: #e6ffe6; /* Light green for available slots */
+    cursor: pointer;
+    color: #28a745; /* Darker green text */
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.schedule-table .available:hover {
+    background-color: #d4edda; /* Darker green on hover */
+    transform: translateY(-2px); /* Slight lift effect */
+}
+
+.schedule-table td:first-child {
+    font-weight: 600;
+    color: #555;
+    background-color: #f8f8f8;
+}
+
+.contact-prompt {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 1.1em;
+    color: #444;
+}
+
+/* Responsive adjustments for table */
+@media (max-width: 768px) {
+    .schedule-table {
+        overflow-x: auto; /* Enable horizontal scrolling for table */
+        display: block;
+        white-space: nowrap; /* Prevent table content from wrapping */
+    }
+
+    .schedule-table thead,
+    .schedule-table tbody,
+    .schedule-table th,
+    .schedule-table td,
+    .schedule-table tr {
+        display: block; /* Make table elements stack */
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+        width: auto !important; /* Reset width */
+        text-align: left;
+    }
+
+    .schedule-table thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    .schedule-table tr {
+        border: 1px solid #ccc;
+        margin-bottom: 10px;
+    }
+
+    .schedule-table td::before {
+        content: attr(data-label);
+        float: left;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-right: 10px;
+    }
+
+    .schedule-table td:first-child {
+        background-color: transparent;
+    }
+}
+
+
+.left-top {
+    border-bottom: 1px solid #eee; /* 左侧上下区域之间的分隔线 */
+}
+
+h2 {
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 1.8em;
+}
+
+p {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    font-size: 1.1em;
+}
+
+ul {
+    list-style: none; /* Remove default bullet points */
+    padding: 0;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+    font-size: 1.1em;
+    color: #555;
+    position: relative;
+    padding-left: 20px; /* Space for custom bullet */
+}
+
+li::before {
+    content: '•'; /* Custom bullet point */
+    color: #8c52ff; /* A vibrant color for the bullet */
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+.button {
+    display: inline-block;
+    background-color: #8c52ff; /* A vibrant button color */
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.button:hover {
+    background-color: #7a3edc; /* Darker shade on hover */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr; /* 在小屏幕上变为单列 */
+        grid-template-rows: auto auto auto; /* 左上、左下、右侧堆叠 */
+    }
+
+    .left-section {
+        border-right: none;
+        border-bottom: 1px solid #eee; /* 左侧和右侧之间的分隔线 */
+    }
+
+    .left-top {
+        border-bottom: 1px solid #eee;
+    }
+}
